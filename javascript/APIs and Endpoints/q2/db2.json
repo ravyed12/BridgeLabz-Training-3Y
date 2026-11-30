@@ -1,0 +1,11 @@
+{
+  "employees": [
+    { "id": 1, "name": "Alice Johnson",  "department": "Engineering", "status": "active"   },
+    { "id": 2, "name": "Bob Smith",      "department": "Marketing",   "status": "inactive" },
+    { "id": 3, "name": "Carol White",    "department": "Design",      "status": "active"   },
+    { "id": 4, "name": "David Brown",    "department": "Sales",       "status": "inactive" },
+    { "id": 5, "name": "Emma Davis",     "department": "Engineering", "status": "active"   },
+    { "id": 6, "name": "Frank Miller",   "department": "HR",          "status": "active"   },
+    { "id": 7, "name": "Grace Wilson",   "department": "Finance",     "status": "inactive" }
+  ]
+}

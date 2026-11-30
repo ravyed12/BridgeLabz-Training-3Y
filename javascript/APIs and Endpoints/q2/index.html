@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q2 — Employee Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    header {
+      background: #1e1b4b;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 { color: #fff; font-size: 1.1rem; font-weight: 600; }
+    header .tag {
+      background: #4f46e5;
+      color: #c7d2fe;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 20px; }
+
+    .stats-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat-box {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .stat-box .num {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-box.active-box .num { color: #16a34a; }
+    .stat-box.inactive-box .num { color: #dc2626; }
+    .stat-box .label { font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
+
+    #errorMsg {
+      display: none;
+      margin-bottom: 18px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .table-wrap {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead { background: #f8fafc; }
+    th {
+      padding: 13px 20px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      letter-spacing: 0.04em;
+    }
+    td {
+      padding: 15px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.88rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafbff; }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: #4f46e5;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    .emp-name { font-weight: 500; }
+    .dept { color: #64748b; font-size: 0.8rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.active   { background: #dcfce7; color: #16a34a; }
+    .badge.inactive { background: #fee2e2; color: #dc2626; }
+
+    /* Toggle switch */
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; }
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.25s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 4px;
+      top: 4px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.25s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider { background: #22c55e; }
+    input:checked + .slider::before { transform: translateX(20px); }
+    .switch.busy { opacity: 0.5; pointer-events: none; }
+
+    #skeleton td { color: #94a3b8; }
+    .loading-pulse {
+      display: inline-block;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: pulse 1.4s ease infinite;
+    }
+    @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Employee Status Dashboard</h1>
+    <span class="tag">Q2 — XMLHttpRequest + PATCH · port 3002</span>
+  </header>
+
+  <div class="page">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="num" id="statTotal">—</div>
+        <div class="label">Total Employees</div>
+      </div>
+      <div class="stat-box active-box">
+        <div class="num" id="statActive">—</div>
+        <div class="label">Active</div>
+      </div>
+      <div class="stat-box inactive-box">
+        <div class="num" id="statInactive">—</div>
+        <div class="label">Inactive</div>
+      </div>
+    </div>
+
+    <div id="errorMsg"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Toggle</th>
+          </tr>
+        </thead>
+        <tbody id="empBody">
+          <tr id="skeleton">
+            <td><span class="loading-pulse" style="width:160px"></span></td>
+            <td><span class="loading-pulse" style="width:90px"></span></td>
+            <td><span class="loading-pulse" style="width:60px"></span></td>
+            <td><span class="loading-pulse" style="width:44px"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const BASE = 'http://localhost:3002';
+    let employees = [];
+
+    // Generic XHR helper
+    function xhr(method, url, body, callback) {
+      const req = new XMLHttpRequest();
+      req.open(method, url, true);
+      req.setRequestHeader('Content-Type', 'application/json');
+      req.timeout = 6000;
+
+      req.onreadystatechange = function () {
+        if (req.readyState !== 4) return;
+        if (req.status >= 200 && req.status < 300) {
+          callback(null, JSON.parse(req.responseText));
+        } else {
+          callback(new Error('HTTP ' + req.status), null);
+        }
+      };
+      req.ontimeout = function () { callback(new Error('Request timed out'), null); };
+      req.onerror  = function () { callback(new Error('Network error'), null); };
+
+      req.send(body ? JSON.stringify(body) : null);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('errorMsg');
+      el.textContent = '⚠️  ' + msg;
+      el.style.display = 'block';
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () { el.style.display = 'none'; }, 5000);
+    }
+
+    function updateStats() {
+      const active   = employees.filter(e => e.status === 'active').length;
+      const inactive = employees.filter(e => e.status === 'inactive').length;
+      document.getElementById('statTotal').textContent   = employees.length;
+      document.getElementById('statActive').textContent  = active;
+      document.getElementById('statInactive').textContent = inactive;
+    }
+
+    function initials(name) {
+      return name.split(' ').map(w => w[0]).join('').toUpperCase();
+    }
+
+    function renderRow(emp) {
+      return `
+        <tr id="row-${emp.id}">
+          <td>
+            <span class="avatar">${initials(emp.name)}</span>
+            <span class="emp-name">${emp.name}</span>
+          </td>
+          <td class="dept">${emp.department}</td>
+          <td><span class="badge ${emp.status}" id="badge-${emp.id}">${emp.status}</span></td>
+          <td>
+            <label class="switch" id="sw-${emp.id}">
+              <input type="checkbox" ${emp.status === 'active' ? 'checked' : ''} onchange="toggleStatus(${emp.id}, this)">
+              <span class="slider"></span>
+            </label>
+          </td>
+        </tr>`;
+    }
+
+    function toggleStatus(id, checkbox) {
+      const newStatus  = checkbox.checked ? 'active' : 'inactive';
+      const prevStatus = newStatus === 'active' ? 'inactive' : 'active';
+      const sw = document.getElementById('sw-' + id);
+      sw.classList.add('busy');
+
+      xhr('PATCH', BASE + '/employees/' + id, { status: newStatus }, function (err, data) {
+        sw.classList.remove('busy');
+        if (err) {
+          checkbox.checked = !checkbox.checked;           // revert checkbox
+          showError('Failed to update employee #' + id + '. Change reverted. ' + err.message);
+          return;
+        }
+        // Update local state
+        const emp = employees.find(e => e.id === id);
+        if (emp) emp.status = newStatus;
+
+        const badge = document.getElementById('badge-' + id);
+        badge.textContent = newStatus;
+        badge.className   = 'badge ' + newStatus;
+        updateStats();
+      });
+    }
+
+    // Initial load
+    xhr('GET', BASE + '/employees', null, function (err, data) {
+      if (err) {
+        document.getElementById('skeleton').remove();
+        showError('Could not load employees. Is JSON Server running on port 3002?');
+        return;
+      }
+      employees = data;
+      updateStats();
+      document.getElementById('empBody').innerHTML = data.map(renderRow).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q4 — Multi-API Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    header {
+      background: #1e1b4b;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 { color: #fff; font-size: 1.1rem; font-weight: 600; }
+    header .tag {
+      background: #4f46e5;
+      color: #c7d2fe;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .page { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+    .warning {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f59e0b;
+      color: #92400e;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .stat-card.users-card::before  { background: #4f46e5; }
+    .stat-card.orders-card::before { background: #0891b2; }
+    .stat-card.products-card::before { background: #059669; }
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .stat-num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .users-card .stat-num    { color: #4f46e5; }
+    .orders-card .stat-num   { color: #0891b2; }
+    .products-card .stat-num { color: #059669; }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* Skeleton */
+    .skel {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 300% 100%;
+      animation: shimmer 1.4s ease infinite;
+      border-radius: 6px;
+    }
+    @keyframes shimmer { 0% { background-position: 300% 0; } 100% { background-position: -300% 0; } }
+    .skel-num  { height: 42px; width: 60px; margin-bottom: 10px; border-radius: 6px; }
+    .skel-line { height: 12px; width: 90px; border-radius: 4px; }
+    .skel-sub  { height: 10px; width: 70px; border-radius: 4px; margin-top: 6px; }
+
+    /* Detail tables */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .detail-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .detail-box-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .detail-box-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    td, th {
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      text-align: left;
+      border-bottom: 1px solid #f8fafc;
+    }
+    th { color: #94a3b8; font-weight: 600; font-size: 0.75rem; }
+    tr:last-child td { border-bottom: none; }
+
+    .order-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .order-badge.delivered { background: #dcfce7; color: #16a34a; }
+    .order-badge.shipped   { background: #e0e7ff; color: #4f46e5; }
+    .order-badge.pending   { background: #fef3c7; color: #d97706; }
+
+    #refreshBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #refreshBtn:hover { background: #4338ca; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multi-API Dashboard</h1>
+    <span class="tag">Q4 — Fetch + Promise.all · port 3004</span>
+  </header>
+
+  <div class="page">
+    <div id="warning" class="warning">
+      ⚠️  Some data could not be loaded. Showing partial results.
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stat-grid">
+      <div class="stat-card users-card">
+        <span class="stat-icon">👤</span>
+        <div id="usersNum" class="stat-num"><div class="skel skel-num"></div></div>
+        <div class="stat-label">Total Users</div>
+        <div id="usersSub" class="stat-sub"><div class="skel skel-sub"></div></div>
+      </div>
+      <div class="stat-card orders-card">
+        <span class="stat-icon">📦</span>
+        <div id="ordersNum" class="stat-num"><div class="skel skel-num"></div></div>
+        <div class="stat-label">Total Orders</div>
+        <div id="ordersSub" class="stat-sub"><div class="skel skel-sub"></div></div>
+      </div>
+      <div class="stat-card products-card">
+        <span class="stat-icon">🛒</span>
+        <div id="productsNum" class="stat-num"><div class="skel skel-num"></div></div>
+        <div class="stat-label">Total Products</div>
+        <div id="productsSub" class="stat-sub"><div class="skel skel-sub"></div></div>
+      </div>
+    </div>
+
+    <!-- Detail tables -->
+    <div class="detail-grid">
+      <div class="detail-box">
+        <div class="detail-box-header">
+          <span class="dot" style="background:#4f46e5"></span>
+          Recent Users
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Role</th></tr></thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+      <div class="detail-box">
+        <div class="detail-box-header">
+          <span class="dot" style="background:#0891b2"></span>
+          Recent Orders
+        </div>
+        <table>
+          <thead><tr><th>Product</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <button id="refreshBtn" onclick="loadAll()">↺ Refresh</button>
+
+  <script>
+    const BASE = 'http://localhost:3004';
+
+    function safeFetch(url) {
+      return fetch(url)
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) { return { ok: true, data }; })
+        .catch(function (e)   { return { ok: false, data: null, error: e.message }; });
+    }
+
+    function setSkel(id) {
+      document.getElementById(id).innerHTML = '<div class="skel skel-num"></div>';
+    }
+    function setVal(numId, subId, num, sub) {
+      document.getElementById(numId).textContent = num;
+      document.getElementById(subId).textContent = sub;
+    }
+
+    function loadAll() {
+      // Reset to skeletons
+      ['usersNum','ordersNum','productsNum'].forEach(function (id) { setSkel(id); });
+      ['usersSub','ordersSub','productsSub'].forEach(function (id) {
+        document.getElementById(id).innerHTML = '<div class="skel skel-sub"></div>';
+      });
+      document.getElementById('warning').style.display = 'none';
+
+      Promise.all([
+        safeFetch(BASE + '/users'),
+        safeFetch(BASE + '/orders'),
+        safeFetch(BASE + '/products')
+      ]).then(function ([users, orders, products]) {
+        const hasError = [users, orders, products].some(function (r) { return !r.ok; });
+        if (hasError) {
+          document.getElementById('warning').style.display = 'block';
+        }
+
+        // Users
+        if (users.ok) {
+          setVal('usersNum', 'usersSub', users.data.length, users.data.filter(u => u.role === 'admin').length + ' admin(s)');
+          document.getElementById('usersTable').innerHTML = users.data.slice(0, 5).map(function (u) {
+            return `<tr><td>${u.name}</td><td>${u.role}</td></tr>`;
+          }).join('');
+        } else {
+          setVal('usersNum', 'usersSub', '—', 'Failed to load');
+          document.getElementById('usersTable').innerHTML = '<tr><td colspan="2" style="color:#94a3b8">Not available</td></tr>';
+        }
+
+        // Orders
+        if (orders.ok) {
+          const delivered = orders.data.filter(function (o) { return o.status === 'delivered'; }).length;
+          setVal('ordersNum', 'ordersSub', orders.data.length, delivered + ' delivered');
+          document.getElementById('ordersTable').innerHTML = orders.data.slice(0, 5).map(function (o) {
+            return `<tr><td>${o.product}</td><td>₹${o.amount.toLocaleString('en-IN')}</td><td><span class="order-badge ${o.status}">${o.status}</span></td></tr>`;
+          }).join('');
+        } else {
+          setVal('ordersNum', 'ordersSub', '—', 'Failed to load');
+          document.getElementById('ordersTable').innerHTML = '<tr><td colspan="3" style="color:#94a3b8">Not available</td></tr>';
+        }
+
+        // Products
+        if (products.ok) {
+          const inStock = products.data.filter(function (p) { return p.stock > 0; }).length;
+          setVal('productsNum', 'productsSub', products.data.length, inStock + ' in stock');
+        } else {
+          setVal('productsNum', 'productsSub', '—', 'Failed to load');
+        }
+      });
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>

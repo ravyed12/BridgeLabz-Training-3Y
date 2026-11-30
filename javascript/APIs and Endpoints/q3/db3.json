@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    { "id": 1, "title": "Set up development environment",    "priority": "high",   "completed": true  },
+    { "id": 2, "title": "Design database schema",            "priority": "high",   "completed": false },
+    { "id": 3, "title": "Write unit tests for auth module",  "priority": "medium", "completed": false },
+    { "id": 4, "title": "Update README documentation",       "priority": "low",    "completed": false },
+    { "id": 5, "title": "Review open pull requests",         "priority": "medium", "completed": true  },
+    { "id": 6, "title": "Fix login session bug",             "priority": "high",   "completed": false },
+    { "id": 7, "title": "Optimize slow database queries",    "priority": "medium", "completed": false },
+    { "id": 8, "title": "Upgrade npm dependencies",         "priority": "low",    "completed": true  },
+    { "id": 9, "title": "Deploy to staging server",         "priority": "high",   "completed": false },
+    { "id": 10,"title": "Add dark mode support",            "priority": "low",    "completed": false }
+  ]
+}

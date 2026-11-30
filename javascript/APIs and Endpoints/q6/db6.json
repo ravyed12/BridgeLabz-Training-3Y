@@ -1,0 +1,9 @@
+{
+  "users": [
+    { "id": 1, "name": "Alice Johnson",  "email": "alice@example.com",  "password": "hashed_pass_1" },
+    { "id": 2, "name": "Bob Smith",      "email": "bob@example.com",    "password": "hashed_pass_2" },
+    { "id": 3, "name": "Carol White",    "email": "carol@example.com",  "password": "hashed_pass_3" },
+    { "id": 4, "name": "David Brown",    "email": "david@example.com",  "password": "hashed_pass_4" },
+    { "id": 5, "name": "Emma Davis",     "email": "emma@example.com",   "password": "hashed_pass_5" }
+  ]
+}

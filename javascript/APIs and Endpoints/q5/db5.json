@@ -1,0 +1,16 @@
+{
+  "timetable": [
+    { "id": 1,  "day": "Monday",    "subject": "Data Structures",         "faculty": "Dr. R. Sharma",    "time": "9:00 AM – 10:00 AM" },
+    { "id": 2,  "day": "Monday",    "subject": "Operating Systems",       "faculty": "Prof. A. Gupta",   "time": "10:15 AM – 11:15 AM" },
+    { "id": 3,  "day": "Monday",    "subject": "DBMS Lab",                "faculty": "Dr. S. Verma",     "time": "2:00 PM – 4:00 PM" },
+    { "id": 4,  "day": "Tuesday",   "subject": "Computer Networks",       "faculty": "Dr. P. Singh",     "time": "9:00 AM – 10:00 AM" },
+    { "id": 5,  "day": "Tuesday",   "subject": "Software Engineering",    "faculty": "Prof. M. Kumar",   "time": "10:15 AM – 11:15 AM" },
+    { "id": 6,  "day": "Tuesday",   "subject": "Mathematics III",         "faculty": "Dr. R. Joshi",     "time": "11:30 AM – 12:30 PM" },
+    { "id": 7,  "day": "Wednesday", "subject": "Theory of Computation",   "faculty": "Dr. S. Pandey",    "time": "9:00 AM – 10:00 AM" },
+    { "id": 8,  "day": "Wednesday", "subject": "Machine Learning",        "faculty": "Prof. P. Kokil",   "time": "10:15 AM – 11:15 AM" },
+    { "id": 9,  "day": "Thursday",  "subject": "Operating Systems Lab",   "faculty": "Prof. A. Gupta",   "time": "2:00 PM – 4:00 PM" },
+    { "id": 10, "day": "Thursday",  "subject": "Data Structures Lab",     "faculty": "Dr. R. Sharma",    "time": "9:00 AM – 11:00 AM" },
+    { "id": 11, "day": "Friday",    "subject": "Computer Networks",       "faculty": "Dr. P. Singh",     "time": "9:00 AM – 10:00 AM" },
+    { "id": 12, "day": "Friday",    "subject": "Project Seminar",         "faculty": "Dr. T. Dixit",     "time": "11:30 AM – 1:00 PM" }
+  ]
+}
