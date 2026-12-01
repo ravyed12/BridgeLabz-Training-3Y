@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q2 – Character Counter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .card { background: #fff; padding: 36px; border-radius: 14px; width: 100%; max-width: 480px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    h1 { font-size: 1.3rem; margin-bottom: 20px; color: #1a1a2e; }
+    textarea { width: 100%; height: 140px; padding: 14px; border: 2px solid #d1d5db; border-radius: 10px; font-size: 0.95rem; resize: none; outline: none; transition: border-color 0.2s; font-family: inherit; }
+    textarea:focus { border-color: #6366f1; }
+    .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    #counter { font-size: 0.9rem; font-weight: 600; color: #6b7280; transition: color 0.3s; padding: 4px 10px; border-radius: 20px; background: #f3f4f6; }
+    #counter.warning { color: #92400e; background: #fef3c7; }
+    #counter.danger  { color: #991b1b; background: #fee2e2; }
+    button { padding: 8px 20px; background: #6366f1; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
+    button:hover { background: #4f46e5; }
+    .bar-wrap { height: 6px; background: #e5e7eb; border-radius: 10px; margin-top: 10px; overflow: hidden; }
+    #bar { height: 100%; background: #6366f1; border-radius: 10px; transition: width 0.2s, background 0.3s; width: 100%; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>✏️ Character Counter</h1>
+  <textarea id="textarea" maxlength="200" placeholder="Start typing... (max 100 characters)"></textarea>
+  <div class="bar-wrap"><div id="bar"></div></div>
+  <div class="footer">
+    <span id="counter">100 characters remaining</span>
+    <button id="resetBtn">Reset</button>
+  </div>
+</div>
+
+<script>
+  const MAX       = 100;
+  const textarea  = document.getElementById("textarea");
+  const counter   = document.getElementById("counter");
+  const bar       = document.getElementById("bar");
+  const resetBtn  = document.getElementById("resetBtn");
+
+  textarea.addEventListener("keydown", (e) => {
+    const remaining = MAX - textarea.value.length;
+    // Block any printable character input when at limit
+    // Allow: Backspace, Delete, Arrow keys, Ctrl shortcuts
+    const isControlKey = e.ctrlKey || e.metaKey || ["Backspace","Delete","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key);
+    if (remaining <= 0 && !isControlKey) {
+      e.preventDefault(); // stop further typing
+    }
+  });
+
+  textarea.addEventListener("input", updateCounter);
+
+  function updateCounter() {
+    const used      = textarea.value.length;
+    const remaining = MAX - used;
+    const pct       = ((MAX - used) / MAX) * 100;
+
+    counter.textContent = `${remaining} character${remaining !== 1 ? "s" : ""} remaining`;
+
+    // Color states
+    counter.className = "";
+    if (remaining <= 0) {
+      counter.classList.add("danger");
+      bar.style.background = "#ef4444";
+    } else if (remaining <= 20) {
+      counter.classList.add("warning");
+      bar.style.background = "#f59e0b";
+    } else {
+      bar.style.background = "#6366f1";
+    }
+
+    bar.style.width = pct + "%";
+  }
+
+  resetBtn.addEventListener("click", () => {
+    textarea.value = "";
+    updateCounter();
+    textarea.focus();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q9 – Form Validation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: #fff; padding: 36px; border-radius: 14px; width: 100%; max-width: 440px; box-shadow: 0 4px 20px rgba(0,0,0,0.09); }
+    h1 { font-size: 1.3rem; color: #1a1a2e; margin-bottom: 6px; }
+    p  { color: #6b7280; font-size: 0.85rem; margin-bottom: 24px; }
+
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 6px; }
+
+    input {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid #d1d5db; border-radius: 8px;
+      font-size: 0.95rem; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.12); }
+    input.valid   { border-color: #22c55e; }
+    input.invalid { border-color: #ef4444; }
+
+    .error-msg {
+      font-size: 0.78rem; color: #dc2626; margin-top: 5px;
+      min-height: 18px; display: flex; align-items: center; gap: 4px;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .error-msg.visible { opacity: 1; }
+
+    .valid-msg {
+      font-size: 0.78rem; color: #16a34a; margin-top: 5px;
+      min-height: 18px; display: flex; align-items: center; gap: 4px;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .valid-msg.visible { opacity: 1; }
+
+    button[type="submit"] {
+      width: 100%; padding: 13px; background: #6366f1; color: #fff;
+      border: none; border-radius: 8px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.1s;
+    }
+    button[type="submit"]:hover  { background: #4f46e5; }
+    button[type="submit"]:active { transform: scale(0.98); }
+
+    /* Success banner */
+    .success-banner {
+      display: none; background: #dcfce7; border: 1.5px solid #86efac;
+      border-radius: 10px; padding: 16px; text-align: center;
+      color: #15803d; font-weight: 600; margin-top: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>📋 Registration Form</h1>
+  <p>Errors appear as you type and clear automatically when corrected.</p>
+
+  <form id="regForm" novalidate>
+    <!-- Name -->
+    <div class="field">
+      <label for="name">Full Name <span style="color:#ef4444">*</span></label>
+      <input type="text" id="name" placeholder="e.g. Raghav Sharma" autocomplete="off"/>
+      <p class="error-msg" id="nameErr">⚠ Name is required.</p>
+      <p class="valid-msg" id="nameOk">✓ Looks good!</p>
+    </div>
+
+    <!-- Email -->
+    <div class="field">
+      <label for="email">Email Address <span style="color:#ef4444">*</span></label>
+      <input type="text" id="email" placeholder="e.g. raghav@email.com" autocomplete="off"/>
+      <p class="error-msg" id="emailErr">⚠ Enter a valid email (must contain @).</p>
+      <p class="valid-msg" id="emailOk">✓ Valid email!</p>
+    </div>
+
+    <!-- Password -->
+    <div class="field">
+      <label for="password">Password <span style="color:#ef4444">*</span></label>
+      <input type="password" id="password" placeholder="Minimum 6 characters"/>
+      <p class="error-msg" id="passErr">⚠ Password must be at least 6 characters.</p>
+      <p class="valid-msg" id="passOk">✓ Strong enough!</p>
+    </div>
+
+    <button type="submit">Submit →</button>
+  </form>
+
+  <div class="success-banner" id="successBanner">
+    🎉 Form Submitted Successfully! Welcome, <span id="welcomeName"></span>!
+  </div>
+</div>
+
+<script>
+  // ── Validator rules ──────────────────────────────────────────────────────
+  const validators = {
+    name:     (v) => v.trim().length >= 2 ? "" : "Name must be at least 2 characters.",
+    email:    (v) => v.includes("@") && v.includes(".") ? "" : "Enter a valid email (must contain @).",
+    password: (v) => v.length >= 6 ? "" : "Password must be at least 6 characters.",
+  };
+
+  // ── Live validation on input event ──────────────────────────────────────
+  // Errors clear as soon as the field becomes valid — no submit needed
+  function attachLiveValidation(fieldId) {
+    const input  = document.getElementById(fieldId);
+    const errEl  = document.getElementById(fieldId.slice(0, -1) !== fieldId ? `${fieldId.replace("name","name").replace("email","email").replace("password","pass")}Err` : null);
+
+    // Map fieldId → error/ok element IDs
+    const errId = { name: "nameErr", email: "emailErr", password: "passErr" }[fieldId];
+    const okId  = { name: "nameOk",  email: "emailOk",  password: "passOk"  }[fieldId];
+
+    input.addEventListener("input", () => validateField(fieldId, errId, okId));
+  }
+
+  function validateField(fieldId, errId, okId) {
+    const input  = document.getElementById(fieldId);
+    const errEl  = document.getElementById(errId);
+    const okEl   = document.getElementById(okId);
+    const val    = input.value;
+    const error  = validators[fieldId](val);
+
+    if (val === "") {
+      // Empty: neutral state — no error, no tick
+      input.className = "";
+      errEl.className = "error-msg";
+      okEl.className  = "valid-msg";
+      return false;
+    }
+
+    if (error) {
+      input.className     = "invalid";
+      errEl.textContent   = "⚠ " + error;
+      errEl.className     = "error-msg visible";
+      okEl.className      = "valid-msg";
+      return false;
+    } else {
+      input.className  = "valid";
+      errEl.className  = "error-msg";
+      okEl.className   = "valid-msg visible";
+      return true;
+    }
+  }
+
+  ["name", "email", "password"].forEach(attachLiveValidation);
+
+  // ── Submit handler ───────────────────────────────────────────────────────
+  document.getElementById("regForm").addEventListener("submit", (e) => {
+    e.preventDefault(); // block default form submission
+
+    // Validate all fields
+    const nameOk  = validateField("name",     "nameErr",  "nameOk");
+    const emailOk = validateField("email",    "emailErr", "emailOk");
+    const passOk  = validateField("password", "passErr",  "passOk");
+
+    if (!nameOk || !emailOk || !passOk) return; // stop if any invalid
+
+    // All valid — show success message
+    document.getElementById("welcomeName").textContent =
+      document.getElementById("name").value.trim();
+    document.getElementById("successBanner").style.display = "block";
+    document.getElementById("regForm").style.display = "none";
+  });
+</script>
+</body>
+</html>

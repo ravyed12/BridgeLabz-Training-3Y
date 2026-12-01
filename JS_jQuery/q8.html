@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q8 – Dynamic Blog Posts</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;padding:40px 20px}
+    .container{max-width:720px;margin:0 auto}
+    h1{font-size:1.5rem;color:#1a1a2e;margin-bottom:6px}
+    p.sub{color:#6b7280;font-size:0.85rem;margin-bottom:24px}
+
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+    button{padding:9px 16px;border:none;border-radius:8px;cursor:pointer;font-size:0.83rem;font-weight:600;transition:all 0.2s}
+    .btn-append {background:#6366f1;color:#fff}.btn-append:hover{background:#4f46e5}
+    .btn-prepend{background:#8b5cf6;color:#fff}.btn-prepend:hover{background:#7c3aed}
+    .btn-remove {background:#ef4444;color:#fff}.btn-remove:hover{background:#dc2626}
+    .btn-tags   {background:#f59e0b;color:#1a1a2e}.btn-tags:hover{background:#d97706}
+    .btn-hl     {background:#22c55e;color:#fff}.btn-hl:hover{background:#16a34a}
+
+    .kw-row{display:flex;gap:10px;margin-bottom:20px}
+    .kw-row input{flex:1;padding:9px 14px;border:1.5px solid #d1d5db;border-radius:8px;font-size:0.88rem;outline:none;background:#fff}
+    .kw-row input:focus{border-color:#6366f1}
+
+    article.post{background:#fff;border-radius:12px;padding:20px;margin-bottom:14px;border:2px solid #e5e7eb;position:relative;transition:border-color 0.3s}
+    article.post.featured{border-color:#8b5cf6;background:#faf5ff}
+    article.post.highlighted{border-color:#f59e0b;background:#fffbeb}
+    .post-meta{font-size:0.75rem;color:#9ca3af;margin-bottom:6px}
+    .post-title{font-weight:700;color:#1a1a2e;font-size:1rem;margin-bottom:8px}
+    .post-excerpt{font-size:0.85rem;color:#4b5563;line-height:1.6}
+    .post-tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+    .ptag{font-size:0.72rem;padding:2px 10px;border-radius:20px;background:#ede9fe;color:#6d28d9;font-weight:600}
+    .post-label{position:absolute;top:14px;right:14px;font-size:0.72rem;padding:3px 8px;border-radius:20px;font-weight:700}
+    .label-featured{background:#8b5cf6;color:#fff}
+    .label-new{background:#22c55e;color:#fff}
+    mark{background:#fef08a;border-radius:2px;padding:0 1px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>📝 Blog Admin Panel</h1>
+  <p class="sub">Manage posts: append, prepend, remove, tag, and highlight by keyword.</p>
+
+  <div class="controls">
+    <button class="btn-append"  id="appendBtn"> + Append Post</button>
+    <button class="btn-prepend" id="prependBtn">⭐ Prepend Featured</button>
+    <button class="btn-remove"  id="removeBtn"> − Remove Last</button>
+    <button class="btn-tags"    id="tagsBtn">  🏷 Add Tags</button>
+  </div>
+
+  <div class="kw-row">
+    <input type="text" id="kwInput" placeholder="Highlight keyword e.g. jQuery, Python..."/>
+    <button class="btn-hl" id="hlBtn">🔍 Highlight</button>
+    <button style="background:#f3f4f6;color:#374151" id="clearHlBtn">✕ Clear</button>
+  </div>
+
+  <div id="post-list">
+    <article class="post">
+      <p class="post-meta">By Raghav • Nov 28, 2026</p>
+      <h2 class="post-title">Getting Started with jQuery</h2>
+      <p class="post-excerpt">jQuery simplifies DOM traversal, event handling, and animations. It remains a popular library for quick prototyping and legacy projects.</p>
+      <div class="post-tags"><span class="ptag">jQuery</span><span class="ptag">JavaScript</span></div>
+    </article>
+    <article class="post">
+      <p class="post-meta">By Aryan • Nov 25, 2026</p>
+      <h2 class="post-title">Why Python Dominates Data Science</h2>
+      <p class="post-excerpt">Python's readable syntax and rich ecosystem of libraries like NumPy and Pandas make it the top choice for data scientists worldwide.</p>
+      <div class="post-tags"><span class="ptag">Python</span><span class="ptag">Data Science</span></div>
+    </article>
+    <article class="post">
+      <p class="post-meta">By Priya • Nov 20, 2026</p>
+      <h2 class="post-title">Understanding REST APIs</h2>
+      <p class="post-excerpt">REST APIs use HTTP methods to enable communication between services. Learn how to design clean, versioned endpoints.</p>
+      <div class="post-tags"><span class="ptag">API</span><span class="ptag">Backend</span></div>
+    </article>
+    <article class="post">
+      <p class="post-meta">By Meera • Nov 15, 2026</p>
+      <h2 class="post-title">CSS Grid vs Flexbox</h2>
+      <p class="post-excerpt">Both CSS Grid and Flexbox are powerful layout tools. Grid excels at two-dimensional layouts; Flexbox is ideal for one-dimensional flows.</p>
+      <div class="post-tags"><span class="ptag">CSS</span><span class="ptag">Frontend</span></div>
+    </article>
+    <article class="post">
+      <p class="post-meta">By Rohit • Nov 10, 2026</p>
+      <h2 class="post-title">Introduction to Docker</h2>
+      <p class="post-excerpt">Docker containers package your application with all dependencies, ensuring consistent behaviour across environments.</p>
+      <div class="post-tags"><span class="ptag">Docker</span><span class="ptag">DevOps</span></div>
+    </article>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q8.js"></script>
+</body>
+</html>

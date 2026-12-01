@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q2 – Product Highlight</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;padding:40px 20px}
+    h1{text-align:center;font-size:1.5rem;color:#1a1a2e;margin-bottom:8px}
+    p.sub{text-align:center;color:#6b7280;font-size:0.85rem;margin-bottom:32px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+    .product{background:#fff;border-radius:14px;padding:20px;border:2px solid #e5e7eb;cursor:pointer;position:relative;transition:all 0.25s;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+    .product:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+    .product.highlighted{border-color:#6366f1;background:#f5f3ff}
+    .product[data-discount="true"]{border-left:4px solid #22c55e}
+    .product[data-stock="out"] .product-name{color:#9ca3af;text-decoration:line-through}
+    .emoji{font-size:2.5rem;margin-bottom:10px;display:block}
+    .product-name{font-weight:700;color:#1a1a2e;font-size:1rem;margin-bottom:4px}
+    .price{color:#6366f1;font-weight:700;font-size:1.1rem;margin-bottom:4px}
+    .original{text-decoration:line-through;color:#9ca3af;font-size:0.85rem;margin-left:6px}
+    .discount-badge{position:absolute;top:12px;right:12px;background:#22c55e;color:#fff;font-size:0.7rem;font-weight:700;padding:3px 8px;border-radius:20px}
+    .out-badge{position:absolute;top:12px;left:12px;background:#ef4444;color:#fff;font-size:0.7rem;font-weight:700;padding:3px 8px;border-radius:20px}
+    .fav-btn{position:absolute;bottom:14px;right:14px;font-size:1.3rem;cursor:pointer;background:none;border:none;transition:transform 0.2s}
+    .fav-btn.selected{filter:drop-shadow(0 0 4px #ef4444)}
+    .details{display:none;font-size:0.8rem;color:#4b5563;margin-top:10px;padding-top:10px;border-top:1px solid #f3f4f6;line-height:1.6}
+  </style>
+</head>
+<body>
+<h1>🛍️ Product Catalogue</h1>
+<p class="sub">Click to highlight • Hover for details • ❤️ to favourite • 🔴 = Out of Stock</p>
+
+<section class="grid">
+  <!-- data-stock and data-discount drive jQuery behaviour -->
+  <article class="product" data-stock="in"  data-discount="true"  data-details="Ergonomic design · 4K · 144Hz refresh rate">
+    <span class="emoji">🖥️</span>
+    <div class="discount-badge">-20%</div>
+    <p class="product-name">4K Gaming Monitor</p>
+    <p class="price">₹32,000 <span class="original">₹40,000</span></p>
+    <div class="details"></div>
+    <button class="fav-btn" title="Favourite">🤍</button>
+  </article>
+
+  <article class="product" data-stock="out" data-discount="false" data-details="Mechanical switches · RGB · Wireless">
+    <span class="emoji">⌨️</span>
+    <div class="out-badge">Out of Stock</div>
+    <p class="product-name">Mechanical Keyboard</p>
+    <p class="price">₹7,500</p>
+    <div class="details"></div>
+    <button class="fav-btn" title="Favourite">🤍</button>
+  </article>
+
+  <article class="product" data-stock="in"  data-discount="true"  data-details="Noise cancelling · 40hr battery · Foldable">
+    <span class="emoji">🎧</span>
+    <div class="discount-badge">-15%</div>
+    <p class="product-name">Wireless Headphones</p>
+    <p class="price">₹5,100 <span class="original">₹6,000</span></p>
+    <div class="details"></div>
+    <button class="fav-btn" title="Favourite">🤍</button>
+  </article>
+
+  <article class="product" data-stock="in"  data-discount="false" data-details="8000 DPI · Ergonomic · 6 programmable buttons">
+    <span class="emoji">🖱️</span>
+    <p class="product-name">Gaming Mouse</p>
+    <p class="price">₹2,800</p>
+    <div class="details"></div>
+    <button class="fav-btn" title="Favourite">🤍</button>
+  </article>
+
+  <article class="product" data-stock="out" data-discount="true"  data-details="USB-C · 100W PD · 6-in-1 ports">
+    <span class="emoji">🔌</span>
+    <div class="discount-badge">-10%</div>
+    <div class="out-badge">Out of Stock</div>
+    <p class="product-name">USB-C Hub</p>
+    <p class="price">₹2,250 <span class="original">₹2,500</span></p>
+    <div class="details"></div>
+    <button class="fav-btn" title="Favourite">🤍</button>
+  </article>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q2.js"></script>
+</body>
+</html>

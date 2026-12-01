@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q7 – Mouse Coordinate Logger</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; gap: 20px; }
+    h1 { font-size: 1.4rem; }
+    p  { color: #94a3b8; font-size: 0.88rem; }
+
+    /* Tracking box */
+    #trackBox {
+      width: 400px; height: 400px; background: #1e293b;
+      border: 2px solid #334155; border-radius: 14px;
+      position: relative; cursor: crosshair; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    #trackBox::after {
+      content: 'Move mouse here\A Double-click to drop a dot';
+      white-space: pre; color: #475569; font-size: 0.85rem;
+      position: absolute; inset: 0; display: flex;
+      align-items: center; justify-content: center; text-align: center;
+      pointer-events: none;
+    }
+
+    /* Crosshair lines */
+    #hLine, #vLine {
+      position: absolute; background: rgba(99,102,241,0.3);
+      pointer-events: none; display: none;
+    }
+    #hLine { left: 0; right: 0; height: 1px; }
+    #vLine { top: 0; bottom: 0; width: 1px; }
+
+    /* Dropped red dot */
+    .dot {
+      position: absolute; width: 10px; height: 10px;
+      background: #ef4444; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid #fff;
+      pointer-events: none;
+      animation: pop 0.2s ease;
+    }
+    @keyframes pop { from { transform: translate(-50%,-50%) scale(0); } to { transform: translate(-50%,-50%) scale(1); } }
+
+    /* Info panel */
+    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 24px; min-width: 300px; }
+    .panel h3 { font-size: 0.85rem; color: #64748b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .coords { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .coord-item span { font-size: 0.75rem; color: #64748b; display: block; }
+    .coord-item strong { font-size: 1.1rem; color: #6366f1; font-family: monospace; }
+    #dotCount { font-size: 0.85rem; color: #94a3b8; margin-top: 10px; }
+    button { padding: 8px 16px; background: #334155; color: #e2e8f0; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; margin-top: 10px; }
+    button:hover { background: #475569; }
+  </style>
+</head>
+<body>
+
+<h1>🖱️ Mouse Path & Coordinates</h1>
+<p>Move mouse inside the box • Double-click to drop a 🔴 dot</p>
+
+<div id="trackBox">
+  <div id="hLine"></div>
+  <div id="vLine"></div>
+</div>
+
+<div class="panel">
+  <h3>Live Coordinates</h3>
+  <div class="coords">
+    <div class="coord-item"><span>clientX</span><strong id="xVal">—</strong></div>
+    <div class="coord-item"><span>clientY</span><strong id="yVal">—</strong></div>
+    <div class="coord-item"><span>Box X</span><strong id="boxX">—</strong></div>
+    <div class="coord-item"><span>Box Y</span><strong id="boxY">—</strong></div>
+  </div>
+  <p id="dotCount">Dots dropped: 0</p>
+  <button id="clearBtn">Clear Dots</button>
+</div>
+
+<script>
+  const box      = document.getElementById("trackBox");
+  const hLine    = document.getElementById("hLine");
+  const vLine    = document.getElementById("vLine");
+  const xVal     = document.getElementById("xVal");
+  const yVal     = document.getElementById("yVal");
+  const boxXEl   = document.getElementById("boxX");
+  const boxYEl   = document.getElementById("boxY");
+  const dotCount = document.getElementById("dotCount");
+  const clearBtn = document.getElementById("clearBtn");
+  let dots = 0;
+
+  // Track mouse move inside the box
+  box.addEventListener("mousemove", (e) => {
+    const rect  = box.getBoundingClientRect();
+    const localX = e.clientX - rect.left;
+    const localY = e.clientY - rect.top;
+
+    // Show live coordinates
+    xVal.textContent   = e.clientX;
+    yVal.textContent   = e.clientY;
+    boxXEl.textContent = Math.round(localX);
+    boxYEl.textContent = Math.round(localY);
+
+    // Move crosshair lines
+    hLine.style.display = vLine.style.display = "block";
+    hLine.style.top     = localY + "px";
+    vLine.style.left    = localX + "px";
+  });
+
+  box.addEventListener("mouseleave", () => {
+    hLine.style.display = vLine.style.display = "none";
+  });
+
+  // Double-click → drop a red dot at cursor position
+  box.addEventListener("dblclick", (e) => {
+    const rect   = box.getBoundingClientRect();
+    const localX = e.clientX - rect.left;
+    const localY = e.clientY - rect.top;
+
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    dot.style.left = localX + "px";
+    dot.style.top  = localY + "px";
+    dot.title = `(${Math.round(localX)}, ${Math.round(localY)})`;
+    box.appendChild(dot);
+
+    dots++;
+    dotCount.textContent = `Dots dropped: ${dots}`;
+  });
+
+  // Clear all dots
+  clearBtn.addEventListener("click", () => {
+    box.querySelectorAll(".dot").forEach(d => d.remove());
+    dots = 0;
+    dotCount.textContent = "Dots dropped: 0";
+  });
+</script>
+</body>
+</html>

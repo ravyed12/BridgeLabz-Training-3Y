@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q7 – Search Courses</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;padding:40px 20px}
+    .container{max-width:680px;margin:0 auto}
+    h1{font-size:1.5rem;color:#1a1a2e;margin-bottom:6px}
+    p.sub{color:#6b7280;font-size:0.85rem;margin-bottom:24px}
+
+    .search-bar{position:relative;margin-bottom:12px}
+    .search-bar input{width:100%;padding:13px 46px 13px 46px;border:2px solid #e5e7eb;border-radius:12px;font-size:0.95rem;outline:none;background:#fff;transition:border-color 0.2s}
+    .search-bar input:focus{border-color:#6366f1}
+    .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#9ca3af}
+    .clear-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#9ca3af;font-size:1.1rem;display:none}
+
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    #matchCount{font-size:0.85rem;color:#6b7280}
+
+    .course{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:12px;border:2px solid #e5e7eb;display:flex;align-items:flex-start;gap:14px;transition:border-color 0.2s}
+    .course.matched{border-color:#6366f1}
+    .course-icon{font-size:2rem;flex-shrink:0}
+    .course-name{font-weight:700;color:#1a1a2e;font-size:0.98rem;margin-bottom:3px}
+    .course-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .tag{font-size:0.72rem;padding:2px 8px;border-radius:20px;background:#f3f4f6;color:#374151;font-weight:600}
+    .course-desc{font-size:0.82rem;color:#4b5563}
+    mark{background:#fef08a;border-radius:2px;padding:0 1px}
+
+    #noResults{display:none;text-align:center;padding:40px;color:#9ca3af;font-size:0.95rem;background:#fff;border-radius:12px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎓 Course Finder</h1>
+  <p class="sub">Type to filter courses in real-time. Matching text is highlighted.</p>
+
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search courses..." />
+    <button class="clear-btn" id="clearBtn">✕</button>
+  </div>
+
+  <div class="meta">
+    <span id="matchCount">Showing all 7 courses</span>
+  </div>
+
+  <div id="course-list">
+    <div class="course" data-name="JavaScript Fundamentals" data-tags="javascript,web,frontend">
+      <span class="course-icon">🟨</span>
+      <div><p class="course-name">JavaScript Fundamentals</p><p class="course-desc">Master variables, functions, closures, and DOM manipulation.</p><div class="course-tags"><span class="tag">JavaScript</span><span class="tag">Web</span><span class="tag">Beginner</span></div></div>
+    </div>
+    <div class="course" data-name="React for Beginners" data-tags="react,javascript,frontend,components">
+      <span class="course-icon">⚛️</span>
+      <div><p class="course-name">React for Beginners</p><p class="course-desc">Build dynamic UIs with React hooks and component architecture.</p><div class="course-tags"><span class="tag">React</span><span class="tag">Frontend</span></div></div>
+    </div>
+    <div class="course" data-name="Python Data Science" data-tags="python,data,machine learning,pandas">
+      <span class="course-icon">🐍</span>
+      <div><p class="course-name">Python Data Science</p><p class="course-desc">Learn pandas, NumPy, and ML basics with real datasets.</p><div class="course-tags"><span class="tag">Python</span><span class="tag">Data</span><span class="tag">ML</span></div></div>
+    </div>
+    <div class="course" data-name="Node.js Backend Development" data-tags="nodejs,backend,api,server">
+      <span class="course-icon">🟢</span>
+      <div><p class="course-name">Node.js Backend Development</p><p class="course-desc">Build REST APIs, middleware, and real-time apps with Node.</p><div class="course-tags"><span class="tag">Node.js</span><span class="tag">Backend</span><span class="tag">API</span></div></div>
+    </div>
+    <div class="course" data-name="UI/UX Design Principles" data-tags="design,ux,figma,prototype">
+      <span class="course-icon">🎨</span>
+      <div><p class="course-name">UI/UX Design Principles</p><p class="course-desc">From wireframes to high-fidelity prototypes in Figma.</p><div class="course-tags"><span class="tag">Design</span><span class="tag">UX</span><span class="tag">Figma</span></div></div>
+    </div>
+    <div class="course" data-name="Machine Learning with TensorFlow" data-tags="ml,tensorflow,python,deep learning">
+      <span class="course-icon">🤖</span>
+      <div><p class="course-name">Machine Learning with TensorFlow</p><p class="course-desc">Neural networks, training loops, and model deployment.</p><div class="course-tags"><span class="tag">ML</span><span class="tag">TensorFlow</span><span class="tag">Python</span></div></div>
+    </div>
+    <div class="course" data-name="Docker and Kubernetes" data-tags="devops,docker,kubernetes,cloud">
+      <span class="course-icon">🐳</span>
+      <div><p class="course-name">Docker and Kubernetes</p><p class="course-desc">Containerise apps and orchestrate them at scale.</p><div class="course-tags"><span class="tag">DevOps</span><span class="tag">Cloud</span></div></div>
+    </div>
+  </div>
+
+  <div id="noResults">😕 No courses found for "<span id="noResultsQuery"></span>"</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q7.js"></script>
+</body>
+</html>

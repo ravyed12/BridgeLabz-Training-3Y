@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q8 – Custom Dropdown</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: flex-start; padding: 80px 20px; min-height: 100vh; }
+    .container { width: 100%; max-width: 400px; }
+    h1 { font-size: 1.3rem; color: #1a1a2e; margin-bottom: 6px; }
+    p  { color: #6b7280; font-size: 0.85rem; margin-bottom: 30px; }
+
+    /* Dropdown wrapper — position: relative for the menu */
+    .dropdown { position: relative; width: 100%; }
+
+    /* Trigger button */
+    .dropdown-btn {
+      width: 100%; padding: 12px 16px; background: #fff;
+      border: 1.5px solid #d1d5db; border-radius: 10px;
+      font-size: 0.95rem; color: #374151; cursor: pointer;
+      text-align: left; display: flex; justify-content: space-between; align-items: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .dropdown-btn:hover { border-color: #6366f1; }
+    .dropdown-btn.open  { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.15); border-radius: 10px 10px 0 0; }
+
+    .arrow { transition: transform 0.2s; font-size: 0.75rem; color: #9ca3af; }
+    .dropdown-btn.open .arrow { transform: rotate(180deg); }
+
+    /* Options menu */
+    .dropdown-menu {
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: #fff; border: 1.5px solid #6366f1; border-top: none;
+      border-radius: 0 0 10px 10px; overflow: hidden;
+      max-height: 0; opacity: 0; pointer-events: none;
+      transition: max-height 0.25s ease, opacity 0.2s;
+      z-index: 50;
+    }
+    .dropdown-menu.open { max-height: 300px; opacity: 1; pointer-events: all; }
+
+    .dropdown-option {
+      padding: 11px 16px; cursor: pointer; font-size: 0.9rem; color: #374151;
+      display: flex; align-items: center; gap: 10px;
+      transition: background 0.15s;
+    }
+    .dropdown-option:hover    { background: #f5f3ff; color: #6366f1; }
+    .dropdown-option.selected { background: #ede9fe; color: #4f46e5; font-weight: 600; }
+    .dropdown-option .icon    { font-size: 1.1rem; }
+
+    /* Selection result */
+    .result { margin-top: 20px; padding: 14px 16px; background: #ede9fe; border-radius: 10px; color: #4f46e5; font-size: 0.9rem; display: none; }
+    .result strong { font-size: 1rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>⚙️ Custom Dropdown</h1>
+  <p>No &lt;select&gt; tag used. Built with pure JS using capturing phase for auto-close.</p>
+
+  <div class="dropdown" id="dropdown">
+    <button class="dropdown-btn" id="dropdownBtn">
+      <span id="btnText">Choose a language...</span>
+      <span class="arrow">▼</span>
+    </button>
+    <ul class="dropdown-menu" id="dropdownMenu">
+      <li class="dropdown-option" data-value="javascript"><span class="icon">🟨</span> JavaScript</li>
+      <li class="dropdown-option" data-value="python">    <span class="icon">🐍</span> Python</li>
+      <li class="dropdown-option" data-value="java">      <span class="icon">☕</span> Java</li>
+      <li class="dropdown-option" data-value="cpp">       <span class="icon">⚙️</span> C++</li>
+      <li class="dropdown-option" data-value="rust">      <span class="icon">🦀</span> Rust</li>
+    </ul>
+  </div>
+
+  <div class="result" id="result">
+    Selected: <strong id="selectedVal"></strong>
+  </div>
+</div>
+
+<script>
+  const dropdown    = document.getElementById("dropdown");
+  const dropdownBtn = document.getElementById("dropdownBtn");
+  const dropdownMenu= document.getElementById("dropdownMenu");
+  const btnText     = document.getElementById("btnText");
+  const result      = document.getElementById("result");
+  const selectedVal = document.getElementById("selectedVal");
+
+  let isOpen = false;
+
+  function openDropdown() {
+    isOpen = true;
+    dropdownBtn.classList.add("open");
+    dropdownMenu.classList.add("open");
+  }
+
+  function closeDropdown() {
+    isOpen = false;
+    dropdownBtn.classList.remove("open");
+    dropdownMenu.classList.remove("open");
+  }
+
+  // Toggle open/close on button click
+  dropdownBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent document capture handler from firing too
+    isOpen ? closeDropdown() : openDropdown();
+  });
+
+  // Select an option
+  dropdownMenu.addEventListener("click", (e) => {
+    const option = e.target.closest(".dropdown-option");
+    if (!option) return;
+
+    const value = option.dataset.value;
+    const label = option.textContent.trim();
+
+    btnText.textContent = label;
+    selectedVal.textContent = label;
+    result.style.display = "block";
+
+    // Mark selected visually
+    dropdownMenu.querySelectorAll(".dropdown-option").forEach(o => o.classList.remove("selected"));
+    option.classList.add("selected");
+
+    closeDropdown();
+  });
+
+  // Close dropdown when clicking OUTSIDE — using CAPTURING PHASE (3rd arg: true)
+  // Capturing fires top-down, so this fires before any bubbling click handlers
+  document.addEventListener("click", (e) => {
+    if (!dropdown.contains(e.target)) {
+      closeDropdown();
+    }
+  }, true); // <-- capturing phase
+</script>
+</body>
+</html>

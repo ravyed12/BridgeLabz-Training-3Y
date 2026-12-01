@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q6 – Subscription Panel</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;padding:40px 20px}
+    .container{max-width:600px;margin:0 auto}
+    h1{font-size:1.5rem;color:#1a1a2e;margin-bottom:6px}
+    p.sub{color:#6b7280;font-size:0.85rem;margin-bottom:28px}
+
+    .topic{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:12px;border:2px solid #e5e7eb;display:flex;align-items:center;gap:14px;transition:border-color 0.2s}
+    .topic.subscribed{border-color:#22c55e;background:#f0fdf4}
+    .topic.subscribed .status-dot{background:#22c55e}
+    .topic-icon{font-size:1.5rem}
+    .topic-info{flex:1}
+    .topic-name{font-weight:700;color:#1a1a2e;font-size:0.95rem}
+    .topic-desc{font-size:0.78rem;color:#6b7280;margin-top:2px}
+    .status-dot{width:10px;height:10px;border-radius:50%;background:#d1d5db;transition:background 0.3s}
+    .btn-sub{padding:7px 14px;border:none;border-radius:8px;cursor:pointer;font-size:0.82rem;font-weight:600;transition:all 0.2s}
+    .btn-sub.on{background:#22c55e;color:#fff}.btn-sub.on:hover{background:#16a34a}
+    .btn-sub.off{background:#ef4444;color:#fff}.btn-sub.off:hover{background:#dc2626}
+    .btn-remove{padding:5px 10px;background:#fef2f2;color:#ef4444;border:1px solid #fecaca;border-radius:6px;cursor:pointer;font-size:0.78rem}
+
+    .add-row{display:flex;gap:10px;margin-bottom:20px}
+    .add-row input{flex:1;padding:10px 14px;border:1.5px solid #d1d5db;border-radius:8px;font-size:0.9rem;outline:none}
+    .add-row input:focus{border-color:#6366f1}
+    .add-row button{padding:10px 18px;background:#6366f1;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600}
+
+    .toast{display:none;position:fixed;bottom:24px;right:24px;background:#1e293b;color:#e2e8f0;padding:12px 20px;border-radius:10px;font-size:0.88rem;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+    .toast.success{border-left:4px solid #22c55e}
+    .toast.info   {border-left:4px solid #6366f1}
+    .toast.warning{border-left:4px solid #ef4444}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🔔 Subscription Panel</h1>
+  <p class="sub">Subscribe to topics for notifications. Add or remove topics dynamically.</p>
+
+  <div class="add-row">
+    <input type="text" id="newTopicInput" placeholder="New topic name e.g. 'AI News'" />
+    <button id="addTopicBtn">+ Add Topic</button>
+  </div>
+
+  <div id="topic-list">
+    <div class="topic" data-topic="tech">
+      <span class="topic-icon">💻</span>
+      <div class="topic-info"><p class="topic-name">Tech Updates</p><p class="topic-desc">Latest in software, hardware, and AI.</p></div>
+      <div class="status-dot"></div>
+      <button class="btn-sub on">Subscribe</button>
+      <button class="btn-remove">✕ Remove</button>
+    </div>
+    <div class="topic" data-topic="sports">
+      <span class="topic-icon">⚽</span>
+      <div class="topic-info"><p class="topic-name">Sports News</p><p class="topic-desc">Live scores and match updates.</p></div>
+      <div class="status-dot"></div>
+      <button class="btn-sub on">Subscribe</button>
+      <button class="btn-remove">✕ Remove</button>
+    </div>
+    <div class="topic" data-topic="finance">
+      <span class="topic-icon">📈</span>
+      <div class="topic-info"><p class="topic-name">Finance & Markets</p><p class="topic-desc">Stock market, crypto, and economy.</p></div>
+      <div class="status-dot"></div>
+      <button class="btn-sub on">Subscribe</button>
+      <button class="btn-remove">✕ Remove</button>
+    </div>
+    <div class="topic" data-topic="health">
+      <span class="topic-icon">🏃</span>
+      <div class="topic-info"><p class="topic-name">Health & Fitness</p><p class="topic-desc">Wellness tips and fitness routines.</p></div>
+      <div class="status-dot"></div>
+      <button class="btn-sub on">Subscribe</button>
+      <button class="btn-remove">✕ Remove</button>
+    </div>
+    <div class="topic" data-topic="science">
+      <span class="topic-icon">🔬</span>
+      <div class="topic-info"><p class="topic-name">Science Discoveries</p><p class="topic-desc">Research, space, and breakthroughs.</p></div>
+      <div class="status-dot"></div>
+      <button class="btn-sub on">Subscribe</button>
+      <button class="btn-remove">✕ Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast dynamically inserted -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q6.js"></script>
+</body>
+</html>

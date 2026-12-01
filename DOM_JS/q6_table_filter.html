@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q6 – Student Table Filter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 40px 16px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; color: #1a1a2e; margin-bottom: 6px; }
+    p  { color: #6b7280; font-size: 0.88rem; margin-bottom: 20px; }
+
+    .search-wrap { position: relative; margin-bottom: 20px; }
+    .search-wrap input {
+      width: 100%; padding: 12px 16px 12px 42px;
+      border: 1.5px solid #d1d5db; border-radius: 10px;
+      font-size: 0.95rem; outline: none; background: #fff;
+      transition: border-color 0.2s;
+    }
+    .search-wrap input:focus { border-color: #6366f1; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1rem; }
+    #resultCount { font-size: 0.82rem; color: #6b7280; margin-bottom: 12px; }
+
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    thead { background: #6366f1; color: #fff; }
+    th, td { padding: 13px 16px; text-align: left; font-size: 0.9rem; }
+    th { font-weight: 600; letter-spacing: 0.03em; }
+    tbody tr { border-bottom: 1px solid #f3f4f6; transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f5f3ff; }
+    tbody tr.hidden { display: none; }
+
+    .cgpa-high { color: #16a34a; font-weight: 700; }
+    .cgpa-mid  { color: #d97706; font-weight: 600; }
+    .cgpa-low  { color: #dc2626; font-weight: 600; }
+
+    .no-results { text-align: center; padding: 30px; color: #9ca3af; font-size: 0.95rem; display: none; }
+
+    mark { background: #fef08a; border-radius: 2px; padding: 0 2px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎓 Student Directory</h1>
+  <p>Search by name, branch, or CGPA — results filter in real time.</p>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search students..." />
+  </div>
+  <p id="resultCount"></p>
+
+  <table id="studentTable">
+    <thead>
+      <tr><th>Name</th><th>Branch</th><th>CGPA</th></tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <p class="no-results" id="noResults">😕 No results found for your search.</p>
+</div>
+
+<script>
+  const students = [
+    { name: "Raghav Sharma",   branch: "CSE",  cgpa: 9.1 },
+    { name: "Aryan Mehta",     branch: "ECE",  cgpa: 7.8 },
+    { name: "Sneha Gupta",     branch: "ME",   cgpa: 8.5 },
+    { name: "Priya Verma",     branch: "CSE",  cgpa: 9.4 },
+    { name: "Rohit Joshi",     branch: "Civil",cgpa: 6.9 },
+    { name: "Ananya Singh",    branch: "IT",   cgpa: 8.2 },
+    { name: "Kunal Das",       branch: "CSE",  cgpa: 7.3 },
+    { name: "Meera Patel",     branch: "ECE",  cgpa: 9.0 },
+    { name: "Dev Sharma",      branch: "ME",   cgpa: 5.8 },
+    { name: "Shreya Kapoor",   branch: "IT",   cgpa: 8.8 },
+  ];
+
+  const tableBody   = document.getElementById("tableBody");
+  const searchInput = document.getElementById("searchInput");
+  const noResults   = document.getElementById("noResults");
+  const resultCount = document.getElementById("resultCount");
+
+  function cgpaClass(cgpa) {
+    if (cgpa >= 8.5) return "cgpa-high";
+    if (cgpa >= 7.0) return "cgpa-mid";
+    return "cgpa-low";
+  }
+
+  function buildTable(query = "") {
+    tableBody.innerHTML = "";
+    const q = query.toLowerCase().trim();
+    let visible = 0;
+
+    students.forEach((s) => {
+      const matches =
+        s.name.toLowerCase().includes(q)   ||
+        s.branch.toLowerCase().includes(q) ||
+        String(s.cgpa).includes(q);
+
+      if (!matches) return; // skip non-matching rows
+      visible++;
+
+      const tr = document.createElement("tr");
+
+      // Highlight matching text
+      function highlight(text) {
+        if (!q) return text;
+        const re = new RegExp(`(${q})`, "gi");
+        return text.replace(re, "<mark>$1</mark>");
+      }
+
+      tr.innerHTML = `
+        <td>${highlight(s.name)}</td>
+        <td>${highlight(s.branch)}</td>
+        <td class="${cgpaClass(s.cgpa)}">${highlight(String(s.cgpa))}</td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    // Show/hide no-results message
+    noResults.style.display   = visible === 0 ? "block" : "none";
+    resultCount.textContent   = q
+      ? `${visible} result${visible !== 1 ? "s" : ""} for "${query}"`
+      : `Showing all ${students.length} students`;
+  }
+
+  // Live filter on every keystroke using the input event
+  searchInput.addEventListener("input", (e) => buildTable(e.target.value));
+
+  buildTable(); // initial render
+</script>
+</body>
+</html>

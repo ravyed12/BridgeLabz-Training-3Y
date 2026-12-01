@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q10 – Registration Form</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+    .card{background:#fff;border-radius:20px;padding:40px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+    h1{font-size:1.4rem;color:#1a1a2e;margin-bottom:4px}
+    p.sub{color:#6b7280;font-size:0.85rem;margin-bottom:28px}
+
+    .field{margin-bottom:20px}
+    label{display:block;font-size:0.85rem;font-weight:700;color:#374151;margin-bottom:7px}
+    .input-wrap{position:relative}
+    .input-wrap input{width:100%;padding:12px 42px 12px 14px;border:2px solid #e5e7eb;border-radius:10px;font-size:0.95rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s;font-family:inherit}
+    .input-wrap input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,0.12)}
+    .input-wrap .icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none}
+    .error-msg{font-size:0.78rem;color:#dc2626;margin-top:5px;min-height:17px;display:flex;align-items:center;gap:4px;opacity:0;transition:opacity 0.2s}
+    .error-msg.show{opacity:1}
+
+    .strength-bar{height:5px;border-radius:10px;background:#e5e7eb;margin-top:8px;overflow:hidden}
+    .strength-fill{height:100%;border-radius:10px;width:0;transition:width 0.3s,background 0.3s}
+    .strength-label{font-size:0.72rem;margin-top:4px;color:#9ca3af}
+
+    button[type="submit"]{width:100%;padding:14px;background:#6366f1;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:background 0.2s,transform 0.1s;margin-top:6px}
+    button[type="submit"]:hover{background:#4f46e5}
+    button[type="submit"]:active{transform:scale(0.98)}
+
+    .success{display:none;text-align:center;padding:32px}
+    .success .tick{font-size:4rem;margin-bottom:12px}
+    .success h2{color:#16a34a;font-size:1.3rem;margin-bottom:8px}
+    .success p{color:#4b5563;font-size:0.9rem}
+
+    /* jQuery .css() sets these on invalid fields */
+    /* Matching classes for reference */
+    .is-valid  input{border-color:#22c55e !important}
+    .is-invalid input{border-color:#ef4444 !important}
+
+    .existing-emails{font-size:0.75rem;color:#9ca3af;margin-top:4px}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div id="formSection">
+    <h1>📋 Create Account</h1>
+    <p class="sub">Fill in all fields to register. Errors clear as you type.</p>
+
+    <form id="regForm" novalidate>
+      <!-- Name -->
+      <div class="field" id="nameField">
+        <label for="name">Full Name</label>
+        <div class="input-wrap">
+          <input type="text" id="name" placeholder="e.g. Raghav Sharma" autocomplete="off"/>
+          <span class="icon" id="nameIcon"></span>
+        </div>
+        <p class="error-msg" id="nameErr"></p>
+      </div>
+
+      <!-- Email -->
+      <div class="field" id="emailField">
+        <label for="email">Email Address</label>
+        <div class="input-wrap">
+          <input type="text" id="email" placeholder="e.g. raghav@gmail.com" autocomplete="off"/>
+          <span class="icon" id="emailIcon"></span>
+        </div>
+        <p class="error-msg" id="emailErr"></p>
+        <p class="existing-emails">⚠ Already taken: test@test.com, admin@site.com</p>
+      </div>
+
+      <!-- Password -->
+      <div class="field" id="passField">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="Minimum 8 characters" autocomplete="off"/>
+          <span class="icon" id="passIcon"></span>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <p class="strength-label" id="strengthLabel">Enter a password</p>
+        <p class="error-msg" id="passErr"></p>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="field" id="confirmField">
+        <label for="confirm">Confirm Password</label>
+        <div class="input-wrap">
+          <input type="password" id="confirm" placeholder="Re-enter your password"/>
+          <span class="icon" id="confirmIcon"></span>
+        </div>
+        <p class="error-msg" id="confirmErr"></p>
+      </div>
+
+      <!-- Phone -->
+      <div class="field" id="phoneField">
+        <label for="phone">Phone Number</label>
+        <div class="input-wrap">
+          <input type="text" id="phone" placeholder="10-digit number" autocomplete="off"/>
+          <span class="icon" id="phoneIcon"></span>
+        </div>
+        <p class="error-msg" id="phoneErr"></p>
+      </div>
+
+      <button type="submit">Create Account →</button>
+    </form>
+  </div>
+
+  <!-- Success screen -->
+  <div class="success" id="successSection">
+    <div class="tick">🎉</div>
+    <h2>Account Created!</h2>
+    <p>Welcome, <strong id="welcomeName"></strong>! Your account has been successfully registered.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q10.js"></script>
+</body>
+</html>

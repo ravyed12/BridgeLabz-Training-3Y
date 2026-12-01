@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q5 – Team Directory</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;padding:40px 20px}
+    .container{max-width:800px;margin:0 auto}
+    h1{font-size:1.5rem;color:#1a1a2e;margin-bottom:6px}
+    p.sub{color:#6b7280;font-size:0.82rem;margin-bottom:28px}
+
+    .dept{background:#fff;border-radius:14px;padding:22px;margin-bottom:20px;border:2px solid #e5e7eb;cursor:pointer;transition:border-color 0.2s}
+    .dept-header{font-size:1rem;font-weight:700;color:#1a1a2e;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .dept-header span{font-size:1.3rem}
+    .collapse-btn{margin-left:auto;font-size:0.75rem;padding:4px 10px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;cursor:pointer;color:#374151}
+
+    .team-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+    .member{background:#f8fafc;border-radius:10px;padding:14px;border:2px solid transparent;position:relative;transition:all 0.2s;cursor:pointer}
+    .member.manager{border-color:#6366f1;background:#ede9fe}
+    .member.highlighted{background:#fef9c3;border-color:#f59e0b}
+    .member.sibling-hl{background:#dcfce7;border-color:#22c55e}
+    .member.dept-hl{background:#e0f2fe;border-color:#0ea5e9}
+    .member-name{font-weight:700;font-size:0.9rem;color:#1a1a2e}
+    .member-role{font-size:0.75rem;color:#6b7280;margin-top:2px}
+    .contact-info{display:none;position:absolute;bottom:calc(100% + 6px);left:0;right:0;background:#1e293b;color:#e2e8f0;font-size:0.75rem;padding:8px 10px;border-radius:8px;z-index:10;line-height:1.5;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+    .manager-tag{font-size:0.65rem;background:#6366f1;color:#fff;padding:2px 6px;border-radius:4px;margin-left:4px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🏢 Team Directory</h1>
+  <p class="sub">Click manager to highlight reports • Hover member for contact • Click dept header to highlight all • Collapse/Expand teams</p>
+
+  <!-- Engineering Department -->
+  <section class="dept" data-dept="engineering">
+    <div class="dept-header"><span>⚙️</span> Engineering <button class="collapse-btn">Collapse</button></div>
+    <div class="team-list">
+      <div class="member manager" data-id="e1" data-dept="engineering" data-reports="e2,e3,e4" data-contact="📧 arjun@co.in | 📞 9810001">
+        <span class="member-name">Arjun Verma <span class="manager-tag">MGR</span></span>
+        <span class="member-role">Engineering Lead</span>
+        <div class="contact-info"></div>
+      </div>
+      <div class="member" data-id="e2" data-dept="engineering" data-contact="📧 priya@co.in | 📞 9810002">
+        <span class="member-name">Priya Sharma</span>
+        <span class="member-role">Backend Dev</span>
+        <div class="contact-info"></div>
+      </div>
+      <div class="member" data-id="e3" data-dept="engineering" data-contact="📧 rohit@co.in | 📞 9810003">
+        <span class="member-name">Rohit Singh</span>
+        <span class="member-role">Frontend Dev</span>
+        <div class="contact-info"></div>
+      </div>
+      <div class="member" data-id="e4" data-dept="engineering" data-contact="📧 neha@co.in | 📞 9810004">
+        <span class="member-name">Neha Kapoor</span>
+        <span class="member-role">DevOps Eng</span>
+        <div class="contact-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Department -->
+  <section class="dept" data-dept="design">
+    <div class="dept-header"><span>🎨</span> Design <button class="collapse-btn">Collapse</button></div>
+    <div class="team-list">
+      <div class="member manager" data-id="d1" data-dept="design" data-reports="d2,d3" data-contact="📧 meera@co.in | 📞 9820001">
+        <span class="member-name">Meera Patel <span class="manager-tag">MGR</span></span>
+        <span class="member-role">Design Lead</span>
+        <div class="contact-info"></div>
+      </div>
+      <div class="member" data-id="d2" data-dept="design" data-contact="📧 aman@co.in | 📞 9820002">
+        <span class="member-name">Aman Joshi</span>
+        <span class="member-role">UI Designer</span>
+        <div class="contact-info"></div>
+      </div>
+      <div class="member" data-id="d3" data-dept="design" data-contact="📧 sakshi@co.in | 📞 9820003">
+        <span class="member-name">Sakshi Gupta</span>
+        <span class="member-role">UX Researcher</span>
+        <div class="contact-info"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q5.js"></script>
+</body>
+</html>

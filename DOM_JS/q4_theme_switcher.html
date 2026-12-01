@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q4 – Theme Switcher</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+
+    /* ── Light theme (default) ─────────────────────────── */
+    body.theme-light { background: #f0f2f5; color: #1a1a2e; }
+    body.theme-light .card { background: #ffffff; border: 1px solid #e5e7eb; }
+    body.theme-light .badge { background: #e0e7ff; color: #3730a3; }
+
+    /* ── Dark theme ────────────────────────────────────── */
+    body.theme-dark { background: #0f172a; color: #e2e8f0; }
+    body.theme-dark .card { background: #1e293b; border: 1px solid #334155; }
+    body.theme-dark .badge { background: #334155; color: #94a3b8; }
+
+    /* ── Blue theme ─────────────────────────────────────── */
+    body.theme-blue { background: #1e3a5f; color: #dbeafe; }
+    body.theme-blue .card { background: #1e40af; border: 1px solid #3b82f6; }
+    body.theme-blue .badge { background: #2563eb; color: #bfdbfe; }
+
+    body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .card { padding: 36px; border-radius: 16px; width: 100%; max-width: 440px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    h1 { font-size: 1.4rem; margin-bottom: 8px; }
+    p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 24px; }
+
+    .btn-row { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .theme-btn { flex: 1; padding: 10px; border: 2px solid transparent; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+    .theme-btn.light { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+    .theme-btn.dark  { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+    .theme-btn.blue  { background: #1d4ed8; color: #dbeafe; border-color: #3b82f6; }
+    .theme-btn.active { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+    .info { font-size: 0.82rem; opacity: 0.6; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; margin-top: 10px; }
+
+    .sample-content { margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; }
+    .sample-content h3 { font-size: 1rem; margin-bottom: 8px; }
+    .sample-content p  { margin-bottom: 0; }
+  </style>
+</head>
+<body class="theme-light">
+<div class="card">
+  <h1>🎨 Theme Switcher</h1>
+  <p>Select a theme to change the page appearance.</p>
+
+  <div class="btn-row">
+    <button class="theme-btn light active" data-theme="light" onclick="setTheme('light')">☀️ Light</button>
+    <button class="theme-btn dark"         data-theme="dark"  onclick="setTheme('dark')">🌙 Dark</button>
+    <button class="theme-btn blue"         data-theme="blue"  onclick="setTheme('blue')">🌊 Blue</button>
+  </div>
+
+  <p class="info">Current theme: <span class="badge" id="themeBadge">light</span></p>
+
+  <div class="sample-content">
+    <h3>Sample Content</h3>
+    <p>This card updates dynamically when you switch themes. All changes are applied using <code>setAttribute()</code> on the body element.</p>
+  </div>
+</div>
+
+<script>
+  function setTheme(theme) {
+    const body = document.body;
+
+    // Remove previous theme class
+    body.classList.remove("theme-light", "theme-dark", "theme-blue");
+
+    // Apply new theme using setAttribute — per assignment requirement
+    body.setAttribute("class", `theme-${theme}`);
+    body.setAttribute("data-theme", theme); // persist theme in custom attribute
+
+    // Update active button indicator
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.theme === theme);
+    });
+
+    // Update badge
+    document.getElementById("themeBadge").textContent = theme;
+  }
+
+  // On page load, restore theme from data-theme attribute
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = document.documentElement.getAttribute("data-theme") || "light";
+    setTheme(saved);
+  });
+</script>
+</body>
+</html>

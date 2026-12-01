@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q4 – Special Offer Banners</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;padding:40px 20px}
+    .container{max-width:700px;margin:0 auto}
+    h1{font-size:1.5rem;margin-bottom:6px}
+    p.sub{color:#94a3b8;font-size:0.85rem;margin-bottom:28px}
+
+    /* Controls */
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    button{padding:9px 18px;border:none;border-radius:8px;cursor:pointer;font-size:0.85rem;font-weight:600;transition:all 0.2s}
+    .btn-hide{background:#ef4444;color:#fff}.btn-hide:hover{background:#dc2626}
+    .btn-show{background:#22c55e;color:#fff}.btn-show:hover{background:#16a34a}
+    .btn-slide{background:#f59e0b;color:#1a1a2e}.btn-slide:hover{background:#d97706}
+    .btn-fade{background:#8b5cf6;color:#fff}.btn-fade:hover{background:#7c3aed}
+    .btn-auto{background:#0ea5e9;color:#fff}.btn-auto:hover{background:#0284c7}
+
+    /* Banners */
+    .banner{border-radius:14px;padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden}
+    .banner::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.05)}
+    .banner h3{font-size:1.1rem;margin-bottom:4px}
+    .banner p{font-size:0.85rem;opacity:0.85}
+    .banner .badge{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:700}
+    .b1{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+    .b2{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+    .b3{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+    .b4{background:linear-gradient(135deg,#22c55e,#06b6d4)}
+    .b5{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+
+    #auto-status{color:#94a3b8;font-size:0.82rem;margin-top:8px;min-height:20px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎉 Special Offer Banners</h1>
+  <p class="sub">Use the controls to show, hide, animate, or auto-rotate banners.</p>
+
+  <div class="controls">
+    <button class="btn-hide"  id="hideAll">Hide All</button>
+    <button class="btn-show"  id="showAll">Show All</button>
+    <button class="btn-slide" id="slideToggle">Slide Toggle</button>
+    <button class="btn-fade"  id="fadeToggle">Fade Toggle</button>
+    <button class="btn-auto"  id="autoRotate">▶ Auto Rotate</button>
+    <button class="btn-auto"  id="stopRotate" style="background:#334155">⏹ Stop</button>
+  </div>
+
+  <div id="banner-container">
+    <div class="banner b1" data-index="0"><span class="badge">⚡ Flash Sale</span><h3>50% Off All Electronics</h3><p>Limited time offer. Shop now before it ends!</p></div>
+    <div class="banner b2" data-index="1"><span class="badge">💄 Beauty</span><h3>Buy 2 Get 1 Free</h3><p>On all skincare and beauty products this weekend.</p></div>
+    <div class="banner b3" data-index="2"><span class="badge">🍕 Food</span><h3>Free Delivery Today!</h3><p>No minimum order. Fresh food at your doorstep.</p></div>
+    <div class="banner b4" data-index="3"><span class="badge">📚 Education</span><h3>Courses Starting at ₹299</h3><p>Level up your skills with premium courses on sale.</p></div>
+    <div class="banner b5" data-index="4"><span class="badge">✈️ Travel</span><h3>Book Now, Pay Later</h3><p>No-cost EMI on all international bookings.</p></div>
+  </div>
+
+  <p id="auto-status"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q4.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q5 – Image Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; padding: 40px 20px; }
+    h1 { text-align: center; margin-bottom: 8px; font-size: 1.5rem; }
+    p  { text-align: center; color: #94a3b8; font-size: 0.88rem; margin-bottom: 32px; }
+
+    /* Gallery grid */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 700px; margin: 0 auto; }
+    .gallery img {
+      width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px;
+      cursor: pointer; transition: transform 0.25s, box-shadow 0.25s;
+      border: 2px solid #1e293b;
+    }
+    .gallery img:hover { transform: scale(1.04); box-shadow: 0 8px 25px rgba(99,102,241,0.4); border-color: #6366f1; }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    /* Modal box — stopPropagation prevents overlay close when clicking inside */
+    .modal-box {
+      background: #1e293b; border-radius: 14px; padding: 16px;
+      max-width: 90vw; max-height: 90vh; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .modal-box img { display: block; max-width: 70vw; max-height: 70vh; border-radius: 8px; object-fit: contain; }
+    .modal-caption { text-align: center; margin-top: 10px; color: #94a3b8; font-size: 0.85rem; }
+    .close-btn {
+      position: absolute; top: -14px; right: -14px;
+      background: #ef4444; color: #fff; border: none; border-radius: 50%;
+      width: 30px; height: 30px; font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🖼️ Image Gallery</h1>
+<p>Click any image to preview it. Click outside the modal to close.</p>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="close-btn" id="closeBtn">✕</button>
+    <img id="modalImg" src="" alt="Preview" />
+    <p class="modal-caption" id="modalCaption"></p>
+  </div>
+</div>
+
+<script>
+  // 6 images using picsum.photos (stable free image service)
+  const images = [
+    { src: "https://picsum.photos/seed/forest/600/600",   caption: "Forest Trail"     },
+    { src: "https://picsum.photos/seed/mountain/600/600", caption: "Mountain Peak"    },
+    { src: "https://picsum.photos/seed/ocean/600/600",    caption: "Ocean Waves"      },
+    { src: "https://picsum.photos/seed/city/600/600",     caption: "City Lights"      },
+    { src: "https://picsum.photos/seed/desert/600/600",   caption: "Desert Dunes"     },
+    { src: "https://picsum.photos/seed/flower/600/600",   caption: "Spring Bloom"     },
+  ];
+
+  const gallery       = document.getElementById("gallery");
+  const modalOverlay  = document.getElementById("modalOverlay");
+  const modalBox      = document.getElementById("modalBox");
+  const modalImg      = document.getElementById("modalImg");
+  const modalCaption  = document.getElementById("modalCaption");
+  const closeBtn      = document.getElementById("closeBtn");
+
+  // Build gallery grid
+  images.forEach((item) => {
+    const img = document.createElement("img");
+    img.src   = item.src;
+    img.alt   = item.caption;
+    img.title = item.caption;
+    img.addEventListener("click", () => openModal(item));
+    gallery.appendChild(img);
+  });
+
+  function openModal({ src, caption }) {
+    modalImg.src         = src;
+    modalCaption.textContent = caption;
+    modalOverlay.classList.add("open");
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove("open");
+  }
+
+  // Clicking the overlay background closes the modal
+  modalOverlay.addEventListener("click", closeModal);
+
+  // stopPropagation — clicking INSIDE the modal box does NOT bubble to overlay
+  modalBox.addEventListener("click", (e) => e.stopPropagation());
+
+  // Close button
+  closeBtn.addEventListener("click", closeModal);
+
+  // Close on Escape key
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>
