@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Form Builder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #edf2f7;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2d3748;
+      margin-bottom: 24px;
+      font-size: 1.4rem;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .form-field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f7fafc;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: #667eea; background: #fff; }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-wrap input {
+      width: auto;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .checkbox-wrap label {
+      margin: 0;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #5a67d8; }
+
+    #output {
+      margin-top: 24px;
+      background: #2d3748;
+      color: #a0aec0;
+      border-radius: 8px;
+      padding: 20px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    #output span { color: #68d391; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h2>Dynamic Form Builder</h2>
+    <div class="form-card">
+      <div id="generatedForm"></div>
+      <button onclick="handleSubmit()">Submit</button>
+    </div>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    class FormBuilder {
+      constructor(fields) {
+        this.fields = fields;
+      }
+
+      build(containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = this.fields.map(field => this.renderField(field)).join('');
+      }
+
+      renderField(field) {
+        const { type, label, name, options, placeholder } = field;
+
+        if (type === 'textarea') {
+          return `
+            <div class="form-field">
+              <label for="${name}">${label}</label>
+              <textarea id="${name}" name="${name}" placeholder="${placeholder || ''}"></textarea>
+            </div>`;
+        }
+
+        if (type === 'select') {
+          const opts = options.map(o => `<option value="${o}">${o}</option>`).join('');
+          return `
+            <div class="form-field">
+              <label for="${name}">${label}</label>
+              <select id="${name}" name="${name}"><option value="">-- Select --</option>${opts}</select>
+            </div>`;
+        }
+
+        if (type === 'checkbox') {
+          return `
+            <div class="form-field">
+              <div class="checkbox-wrap">
+                <input type="checkbox" id="${name}" name="${name}" />
+                <label for="${name}">${label}</label>
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="form-field">
+            <label for="${name}">${label}</label>
+            <input type="${type}" id="${name}" name="${name}" placeholder="${placeholder || ''}" />
+          </div>`;
+      }
+
+      getFormData() {
+        const data = {};
+        this.fields.forEach(field => {
+          const el = document.getElementById(field.name);
+          if (!el) return;
+          data[field.name] = field.type === 'checkbox' ? el.checked : el.value;
+        });
+        return data;
+      }
+    }
+
+    const fieldSchema = [
+      { type: 'text',     label: 'Username',    name: 'username',  placeholder: 'e.g. raghav_dev' },
+      { type: 'email',    label: 'Email',        name: 'email',     placeholder: 'e.g. raghav@example.com' },
+      { type: 'password', label: 'Password',     name: 'password',  placeholder: 'Enter password' },
+      { type: 'select',   label: 'Branch',       name: 'branch',    options: ['CSE', 'ECE', 'ME', 'CE'] },
+      { type: 'number',   label: 'Roll Number',  name: 'roll',      placeholder: 'e.g. 2201234' },
+      { type: 'textarea', label: 'Address',      name: 'address',   placeholder: 'Your full address' },
+      { type: 'checkbox', label: 'I agree to the terms and conditions', name: 'terms' },
+    ];
+
+    const formBuilder = new FormBuilder(fieldSchema);
+    formBuilder.build('generatedForm');
+
+    function handleSubmit() {
+      const data = formBuilder.getFormData();
+      const outputEl = document.getElementById('output');
+      outputEl.style.display = 'block';
+      outputEl.innerHTML = '<span>// getFormData() output:</span>\n' + JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>

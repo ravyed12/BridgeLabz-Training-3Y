@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px;
+      width: 420px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 28px;
+      color: #1a202c;
+      font-size: 1.5rem;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #667eea; }
+    input.valid   { border-color: #48bb78; }
+    input.invalid { border-color: #f56565; }
+
+    .error-msg {
+      font-size: 0.78rem;
+      color: #f56565;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .success-msg {
+      font-size: 0.78rem;
+      color: #48bb78;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #5a67d8; }
+
+    #formSuccess {
+      display: none;
+      text-align: center;
+      color: #48bb78;
+      font-weight: 600;
+      margin-top: 16px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <h2>Student Registration</h2>
+
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="e.g. Raghav Sharma" />
+      <div id="nameMsg" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="text" id="email" placeholder="e.g. raghav@example.com" />
+      <div id="emailMsg" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" placeholder="10-digit number" />
+      <div id="phoneMsg" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Min 8 chars" />
+      <div id="passwordMsg" class="error-msg"></div>
+    </div>
+
+    <button onclick="validateForm()">Register</button>
+    <div id="formSuccess">✅ Registered successfully!</div>
+  </div>
+
+  <script>
+    const rules = {
+      name:     { regex: /^[A-Za-z\s]+$/,                      error: "Name must contain only alphabets." },
+      email:    { regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,         error: "Enter a valid email address." },
+      phone:    { regex: /^\d{10}$/,                            error: "Phone must be exactly 10 digits." },
+      password: { regex: /^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/, error: "Need 1 uppercase, 1 number, 1 special char." },
+    };
+
+    function validateField(id) {
+      const input = document.getElementById(id);
+      const msgEl = document.getElementById(id + "Msg");
+      const value = input.value.trim();
+
+      if (value === "") {
+        input.className = "invalid";
+        msgEl.className = "error-msg";
+        msgEl.textContent = "This field is required.";
+        return false;
+      }
+
+      if (!rules[id].regex.test(value)) {
+        input.className = "invalid";
+        msgEl.className = "error-msg";
+        msgEl.textContent = rules[id].error;
+        return false;
+      }
+
+      input.className = "valid";
+      msgEl.className = "success-msg";
+      msgEl.textContent = "Looks good!";
+      return true;
+    }
+
+    ["name", "email", "phone", "password"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => validateField(id));
+    });
+
+    function validateForm() {
+      const fields = ["name", "email", "phone", "password"];
+      const allValid = fields.every(id => validateField(id));
+      document.getElementById("formSuccess").style.display = allValid ? "block" : "none";
+    }
+  </script>
+</body>
+</html>
